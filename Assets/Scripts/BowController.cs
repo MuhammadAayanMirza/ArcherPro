@@ -17,9 +17,13 @@ public class BowController : MonoBehaviour
     public float minArrowSpeed = 10f;
     public float maxArrowSpeed = 50f;
 
+    public float MaxPullDistance = -0.3f;
+
     [Header("Aiming Arrow")]
     public GameObject aimingArrow;
     public Transform arrowRestPosition;
+
+    public CameraKick cameraKick;
 
     void Start()
     {
@@ -44,7 +48,7 @@ public class BowController : MonoBehaviour
 
             aimingArrow.transform.position =
                 arrowRestPosition.position +
-                arrowRestPosition.forward * (drawStrength * -0.3f);
+                arrowRestPosition.forward * (drawStrength * MaxPullDistance);
         }
 
         if (isDrawing && Input.GetMouseButtonUp(0))
@@ -53,10 +57,13 @@ public class BowController : MonoBehaviour
 
             ShootArrow();
 
+            cameraKick.Kick();
+            bowString.ReleaseString();
+
             drawTime = 0f;
             drawStrength = 0f;
 
-            bowString.SetDrawAmount(0f);
+            
 
             
 
@@ -97,6 +104,10 @@ public class BowController : MonoBehaviour
         aimingArrow.SetActive(false);
         aimingArrow.transform.position = arrowRestPosition.position;
 
+        
+
         arrowController.Launch(arrowSpeed);
+
+
     }
 }
