@@ -13,8 +13,18 @@ public class BowController : MonoBehaviour
     [Header("Arrow Thingy")]
     public GameObject arrowPrefab;
     public Transform arrowSpawnPoint;
+    public BowStringController bowString;
     public float minArrowSpeed = 10f;
     public float maxArrowSpeed = 50f;
+
+    [Header("Aiming Arrow")]
+    public GameObject aimingArrow;
+    public Transform arrowRestPosition;
+
+    void Start()
+    {
+        aimingArrow.SetActive(false);
+    }
 
     void Update()
     {
@@ -22,13 +32,19 @@ public class BowController : MonoBehaviour
         {
             isDrawing = true;
             drawTime = 0f;
+
+            aimingArrow.SetActive(true);
         }
 
         if ( isDrawing && Input.GetMouseButton(0))
         {
             drawTime += Time.deltaTime;
-            drawTime = Mathf.Clamp(drawTime, 0f, maxDrawTime);
-            drawStrength = drawTime / maxDrawTime;
+            drawStrength = Mathf.Clamp01(drawTime / maxDrawTime);
+            bowString.SetDrawAmount(drawStrength);
+
+            aimingArrow.transform.position =
+                arrowRestPosition.position +
+                arrowRestPosition.forward * (drawStrength * -0.3f);
         }
 
         if (isDrawing && Input.GetMouseButtonUp(0))
@@ -36,6 +52,13 @@ public class BowController : MonoBehaviour
             isDrawing = false;
 
             ShootArrow();
+
+            drawTime = 0f;
+            drawStrength = 0f;
+
+            bowString.SetDrawAmount(0f);
+
+            
 
             Debug.Log("Bow Out! Draw Time:" + drawTime);
             Debug.Log("DrawStrength:" + drawStrength);
@@ -70,6 +93,9 @@ public class BowController : MonoBehaviour
                 Physics.IgnoreCollision(arrowCollider, bowCollider);
             }
         }
+
+        aimingArrow.SetActive(false);
+        aimingArrow.transform.position = arrowRestPosition.position;
 
         arrowController.Launch(arrowSpeed);
     }

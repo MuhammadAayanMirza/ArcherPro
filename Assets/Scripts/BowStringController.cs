@@ -20,12 +20,6 @@ public class BowStringController : MonoBehaviour
         bottomPosition = lineRenderer.GetPosition(2);
     }
 
-    void Update()
-    {
-        float testAmount = Mathf.PingPong(Time.time, 1f);
-        SetDrawAmount(testAmount);
-    }
-
     public void SetDrawAmount(float amount)
     {
         amount = Mathf.Clamp01(amount);
