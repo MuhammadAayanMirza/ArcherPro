@@ -37,6 +37,12 @@ public class BowController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance.targetHit &&
+            !GameManager.Instance.allowShootingAfterTargetHit)
+        {
+            return;
+        }
+
         if (Input.GetMouseButtonDown(0))
         {
             isDrawing = true;
@@ -84,7 +90,8 @@ public class BowController : MonoBehaviour
     void ShootArrow()
     {
 
-        if (GameManager.Instance.targetHit)
+        if (GameManager.Instance.targetHit &&
+            !GameManager.Instance.allowShootingAfterTargetHit)
             return;
         
         float arrowSpeed = Mathf.Lerp(minArrowSpeed, maxArrowSpeed, drawStrength);

@@ -7,6 +7,10 @@ public class GameManager : MonoBehaviour
     public int attempts = 0;
     public bool targetHit = false;
 
+    [Header("Game Settings")]
+
+    public bool allowShootingAfterTargetHit = false;
+
     void Awake()
     {
         Instance = this;
