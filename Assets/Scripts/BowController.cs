@@ -25,9 +25,14 @@ public class BowController : MonoBehaviour
 
     public CameraKick cameraKick;
 
+    [Header("Shoot Bar")]
+
+    public ShootBar shootBar;
+
     void Start()
     {
         aimingArrow.SetActive(false);
+        shootBar.UpdateBar(0f);
     }
 
     void Update()
@@ -49,6 +54,8 @@ public class BowController : MonoBehaviour
             aimingArrow.transform.position =
                 arrowRestPosition.position +
                 arrowRestPosition.forward * (drawStrength * MaxPullDistance);
+
+            shootBar.UpdateBar(drawStrength);
         }
 
         if (isDrawing && Input.GetMouseButtonUp(0))
@@ -59,6 +66,8 @@ public class BowController : MonoBehaviour
 
             cameraKick.Kick();
             bowString.ReleaseString();
+
+            shootBar.UpdateBar(0f);
 
             drawTime = 0f;
             drawStrength = 0f;
@@ -78,8 +87,8 @@ public class BowController : MonoBehaviour
         
         GameObject arrow = Instantiate(
             arrowPrefab,
-            arrowSpawnPoint.position,
-            arrowSpawnPoint.rotation
+            aimingArrow.transform.position,
+            aimingArrow.transform.rotation
         );
 
         
