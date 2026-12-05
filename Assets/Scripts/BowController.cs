@@ -83,6 +83,10 @@ public class BowController : MonoBehaviour
 
     void ShootArrow()
     {
+
+        if (GameManager.Instance.targetHit)
+            return;
+        
         float arrowSpeed = Mathf.Lerp(minArrowSpeed, maxArrowSpeed, drawStrength);
         
         GameObject arrow = Instantiate(
@@ -117,6 +121,7 @@ public class BowController : MonoBehaviour
 
         arrowController.Launch(arrowSpeed);
 
+    GameManager.Instance.RegisterAttempt();
 
     }
 }

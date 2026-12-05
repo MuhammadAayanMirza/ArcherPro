@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ArrowController : MonoBehaviour
 {
@@ -21,23 +22,33 @@ public class ArrowController : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (hasHit)
-        {
             return;
+
+        if (collision.gameObject.CompareTag("Target"))
+        {
+            hasHit = true;
+
+            Debug.Log("TARGET HIT!");
+
+            GameManager.Instance.RegisterTargetHit();
+
+            StickArrow(collision);
         }
 
-        if (!collision.gameObject.CompareTag("Target"))
+        else 
         {
-            return;
+            hasHit = true;
+
+            Debug.Log("Missed");
+
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
         }
+    }
 
-        hasHit = true;
-
-        ContactPoint contact = collision.GetContact(0);
-
-        float impactAngle = Vector3.Angle(transform.forward, -contact.normal);
-
-        Debug.Log("Impact angle: " + impactAngle);
-
+    void StickArrow(Collision collision)
+    {
         Vector3 impactPosition = transform.position;
         Quaternion impactRotation = transform.rotation;
 
@@ -45,13 +56,12 @@ public class ArrowController : MonoBehaviour
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
 
-        
         transform.SetParent(collision.transform, true);
-        
 
-        transform.SetPositionAndRotation(impactPosition, impactRotation);
-
-        Debug.Log("Arrow hit:" + collision.gameObject.name);
+        transform.SetPositionAndRotation(
+            impactPosition,
+            impactRotation
+        );
     }
 
     public void IgnoreCollisionWith(Collider otherCollider)
@@ -65,7 +75,7 @@ public class ArrowController : MonoBehaviour
     {
         Collider[] arrowColliders = GetComponentsInChildren<Collider>();
 
-        ArrowController[] existingArrows = FindObjectsByType<ArrowController>(FindObjectsSortMode.None);
+        ArrowController[] existingArrows = FindObjectsByType<ArrowController>();
         
         foreach (ArrowController otherArrow in existingArrows)
         {
@@ -84,5 +94,21 @@ public class ArrowController : MonoBehaviour
         }
 
 }
+
+void FixedUpdate()
+    {
+        if (hasHit)
+            return;
+        
+        if (rb.linearVelocity.sqrMagnitude > 0.1f)
+        {
+            transform.rotation = Quaternion.LookRotation(rb.linearVelocity);
+        }
+    }
+
+
+
+
+
 
 }
