@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 
 public class GameManager : MonoBehaviour
 {
@@ -40,7 +41,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void RemoveAllArrows()
+    public void RemoveAllArrows()
     {
         ArrowController[] arrows = FindObjectsByType<ArrowController>();
 
@@ -52,6 +53,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("All Arrows Gone!!!!");
     }
 
+    public void ResetDisplayedAttempts()
+    {
+        attempts = 0;
+        UpdateAttemptsText();
+    }
+    
     void ResetAttempts()
     {
         attempts = 0;
@@ -64,7 +71,11 @@ public class GameManager : MonoBehaviour
 
     void ReturnToHome()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
+
     }
     public void RegisterAttempt()
     {

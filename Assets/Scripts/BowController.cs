@@ -37,6 +37,12 @@ public class BowController : MonoBehaviour
 
     void Update()
     {
+        if (MultiplayerManager.Instance!= null &&
+            MultiplayerManager.Instance.roundFinished)
+        {
+            return;
+        }
+
         if (GameManager.Instance.targetHit &&
             !GameManager.Instance.allowShootingAfterTargetHit)
         {
@@ -129,6 +135,11 @@ public class BowController : MonoBehaviour
         arrowController.Launch(arrowSpeed);
 
     GameManager.Instance.RegisterAttempt();
+
+    if (MultiplayerManager.Instance != null)
+        {
+            MultiplayerManager.Instance.RegisterAttempts();
+        }
 
     }
 }

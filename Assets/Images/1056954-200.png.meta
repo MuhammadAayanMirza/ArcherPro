@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a033543344cda4545be040b8436f597c
+guid: 27dce23a0c92d4441995723f0443a590
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8006074292478538741
-    second: vecteezy_realistic-gray-oval-ui-shape-on-transparent-background_75582769_0
+      213: 4442236115684616959
+    second: 1056954-200_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -42,7 +42,7 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 1
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: vecteezy_realistic-gray-oval-ui-shape-on-transparent-background_75582769_0
+      name: 1056954-200_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 4500
-        height: 4000
+        width: 200
+        height: 200
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f3f198a62a4b1f60800000000000000
-      internalID: 8006074292478538741
+      spriteID: ffaeac3163ef5ad30800000000000000
+      internalID: 4442236115684616959
       vertices: []
       indices: 
       edges: []

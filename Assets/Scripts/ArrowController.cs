@@ -32,6 +32,11 @@ public class ArrowController : MonoBehaviour
 
             GameManager.Instance.RegisterTargetHit();
 
+            if (MultiplayerManager.Instance != null)
+            {
+                MultiplayerManager.Instance.SwitchTurn();
+            }
+
             StickArrow(collision);
         }
 
