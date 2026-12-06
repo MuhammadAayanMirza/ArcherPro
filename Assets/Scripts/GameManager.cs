@@ -34,6 +34,10 @@ public class GameManager : MonoBehaviour
         {
             ResetAttempts();
         }
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ReturnToHome();
+        }
     }
 
     void RemoveAllArrows()
@@ -56,6 +60,11 @@ public class GameManager : MonoBehaviour
         UpdateAttemptsText();
 
         Debug.Log("Attempts Reset!");
+    }
+
+    void ReturnToHome()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
     }
     public void RegisterAttempt()
     {
