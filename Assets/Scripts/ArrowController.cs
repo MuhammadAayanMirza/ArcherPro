@@ -34,10 +34,29 @@ public class ArrowController : MonoBehaviour
 
             if (MultiplayerManager.Instance != null)
             {
-                MultiplayerManager.Instance.SwitchTurn();
+                MultiplayerManager.Instance.ShowTargetHit();
             }
 
             StickArrow(collision);
+
+            if (ReplayCameraController.Instance != null)
+            {
+                ReplayCameraController.Instance.PlayReplay(
+                    collision.contacts[0].point,
+                    () =>
+                    {
+                        if (MultiplayerManager.Instance != null)
+                        {
+                            MultiplayerManager.Instance.SwitchTurn();
+                        }
+                    }
+                );
+            }
+            else if (MultiplayerManager.Instance != null)
+            {
+                MultiplayerManager.Instance.SwitchTurn();
+            }
+            
         }
 
         else 

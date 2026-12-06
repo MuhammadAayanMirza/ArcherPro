@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class MultiplayerManager : MonoBehaviour
 {
@@ -12,11 +13,25 @@ public class MultiplayerManager : MonoBehaviour
     public bool roundFinished = false;
 
     public TMP_Text TurnText;
+    public GameObject TargetHitText;
 
     void Awake()
     {
         Instance = this;
         UpdateTurnText();
+    }
+
+    public void ShowTargetHit()
+    {
+        TargetHitText.SetActive(true);
+        StopAllCoroutines();
+        StartCoroutine(HideTargetHit());
+    }
+
+    IEnumerator HideTargetHit()
+    {
+        yield return new WaitForSeconds(1f);
+        TargetHitText.SetActive(false);
     }
     public void RegisterAttempts()
     {
