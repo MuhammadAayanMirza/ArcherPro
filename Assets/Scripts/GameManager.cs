@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,21 +8,63 @@ public class GameManager : MonoBehaviour
     public int attempts = 0;
     public bool targetHit = false;
 
+    public TMP_Text attemptsText;
+
     [Header("Game Settings")]
 
     public bool allowShootingAfterTargetHit = false;
 
+    void Start()
+    {
+        UpdateAttemptsText();
+    }
     void Awake()
     {
         Instance = this;
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            RemoveAllArrows();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            ResetAttempts();
+        }
+    }
+
+    void RemoveAllArrows()
+    {
+        ArrowController[] arrows = FindObjectsByType<ArrowController>();
+
+        foreach (ArrowController arrow in arrows)
+        {
+            Destroy(arrow.gameObject);
+        }
+
+        Debug.Log("All Arrows Gone!!!!");
+    }
+
+    void ResetAttempts()
+    {
+        attempts = 0;
+        targetHit = false;
+
+        UpdateAttemptsText();
+
+        Debug.Log("Attempts Reset!");
+    }
     public void RegisterAttempt()
     {
         if (targetHit)
             return;
 
         attempts++;
+
+        UpdateAttemptsText();
         Debug.Log("Attempts: " + attempts);
     }
 
@@ -34,5 +77,10 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Target Completed!");
         Debug.Log("Total Attempts:" + attempts);
+    }
+
+    void UpdateAttemptsText()
+    {
+        attemptsText.text = attempts.ToString();
     }
 }
