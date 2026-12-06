@@ -15,6 +15,8 @@ public class MultiplayerManager : MonoBehaviour
     public TMP_Text TurnText;
     public GameObject TargetHitText;
 
+    
+
     void Awake()
     {
         Instance = this;

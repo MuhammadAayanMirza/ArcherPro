@@ -1261,7 +1261,7 @@ GameObject:
   - component: {fileID: 248397524}
   - component: {fileID: 248397523}
   m_Layer: 5
-  m_Name: PlayButton (2)
+  m_Name: PractiseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1363,7 +1363,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1659804817}
         m_TargetAssemblyTypeName: PlayButton, Assembly-CSharp
-        m_MethodName: PlayGame
+        m_MethodName: Practise
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1638,7 +1638,7 @@ GameObject:
   - component: {fileID: 634589052}
   - component: {fileID: 634589056}
   m_Layer: 5
-  m_Name: PlayButton (1)
+  m_Name: PlayButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4438,6 +4438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
   moveSpeed: 5
   playerCamera: {fileID: 998349131}
+  RespawnPoint: {fileID: 0}
   controller: {fileID: 2055660504}
   mouseSensitivity: 150
   xRotation: 0

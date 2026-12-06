@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using System;
-using Unity.VisualScripting;
-using Unity.Hierarchy.Editor;
 
 public class ReplayCameraController : MonoBehaviour
 {
@@ -13,6 +11,8 @@ public class ReplayCameraController : MonoBehaviour
 
     public Transform angle1;
     public Transform angle2;
+
+    private bool turnOverShown = false;
 
 
 
@@ -29,6 +29,9 @@ public class ReplayCameraController : MonoBehaviour
     public GameObject drawBar;
     public GameObject drawBarBG;
 
+    [Header("Show this UI afterwards")]
+
+    public GameObject TurnOverCanvas;
 
 
     void Awake()
@@ -43,7 +46,18 @@ public class ReplayCameraController : MonoBehaviour
 
     IEnumerator Replay(Vector3 impactPosition, Action onComplete)
     {
-        float originalFOV = replayCamera.fieldOfView;
+        Vector3 startPosition = gameplayCamera.transform.position;
+        Quaternion startRotation = gameplayCamera.transform.rotation;
+
+        Vector3 firstPosition = angle1.position;
+        Quaternion firstRotation = Quaternion.LookRotation(
+            impactPosition - firstPosition
+        );
+
+        Vector3 secondPosition = angle2.position;
+        Quaternion secondRotation = Quaternion.LookRotation(
+            impactPosition - secondPosition
+        );
 
         gameplayCamera.enabled = false;
         replayCamera.enabled = true;
@@ -56,43 +70,27 @@ public class ReplayCameraController : MonoBehaviour
         replayCamera.fieldOfView = zoomFOV;
 
         replayCamera.transform.SetPositionAndRotation(
-            angle1.position,
-            Quaternion.LookRotation(impactPosition - angle1.position)
+            startPosition,
+            startRotation
+        );
+
+        yield return MoveCamera(
+            startPosition,
+            startRotation,
+            firstPosition,
+            firstRotation
         );
 
         yield return new WaitForSeconds(shotDuration);
 
-        Vector3 startPosition = angle1.position;
-        Vector3 endPosition = angle2.position;
-
-        Quaternion startRotation = Quaternion.LookRotation(
-            impactPosition - startPosition
+        yield return MoveCamera(
+            firstPosition,
+            firstRotation,
+            secondPosition,
+            secondRotation
         );
-
-        Quaternion endRotation = Quaternion.LookRotation(
-            impactPosition - endPosition
-        );
-
-        float elapsed = 0f;
-
-        while (elapsed < transitionDuration)
-        {
-            elapsed += Time.deltaTime;
-
-            float t = Mathf.Clamp01(elapsed / transitionDuration);
-
-            replayCamera.transform.position = 
-                Vector3.Lerp(startPosition, endPosition, t);
-
-            replayCamera.transform.rotation =
-                Quaternion.Slerp(startRotation, endRotation, t);
-
-            yield return null;
-        }
 
         yield return new WaitForSeconds(shotDuration);
-
-        replayCamera.fieldOfView = originalFOV;
 
         replayCamera.enabled = false;
         gameplayCamera.enabled = true;
@@ -102,10 +100,54 @@ public class ReplayCameraController : MonoBehaviour
         drawBar.SetActive(true);
         drawBarBG.SetActive(true);
 
-        onComplete?.Invoke();
+        if (!turnOverShown)
+        {
+        TurnOverCanvas.SetActive(true);
+        StartCoroutine(TurnOverCanvasDisplayTime());
 
+            turnOverShown = true;
+        }
+
+        onComplete?.Invoke();
+        
 
     }
+
+    IEnumerator MoveCamera(
+        Vector3 startPos,
+        Quaternion startRot,
+        Vector3 endPos,
+        Quaternion endRot
+    )
+    {
+        float elapsed = 0f;
+
+        while ( elapsed < transitionDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / transitionDuration);
+
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            replayCamera.transform.position = 
+                Vector3.Lerp(startPos, endPos, t);
+
+            replayCamera.transform.rotation = 
+                Quaternion.Slerp(startRot, endRot, t);
+
+            yield return null;
+
+        }
+    }
+
+    IEnumerator TurnOverCanvasDisplayTime()
+    {
+        yield return new WaitForSeconds(1.2f);
+        TurnOverCanvas.SetActive(false);
+    }
+
+
 
 
 

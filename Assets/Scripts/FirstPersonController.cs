@@ -5,6 +5,8 @@ public class FirstPersonController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 5f;
     public Transform playerCamera;
+    public Transform RespawnPoint;
+    private CharacterController characterController;
     public CharacterController controller;
     public float mouseSensitivity = 150f;
     public float xRotation = 0f;
@@ -18,6 +20,8 @@ public class FirstPersonController : MonoBehaviour
     {
         Debug.Log("FPC Begins...");
 
+        controller = GetComponent<CharacterController>();
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false; 
 
@@ -26,6 +30,11 @@ public class FirstPersonController : MonoBehaviour
 
     public void Update()
     {
+        if (transform.position.y < -10f)
+        {
+            Respawn();
+        }
+
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
 
@@ -67,6 +76,15 @@ public class FirstPersonController : MonoBehaviour
         controller.Move(moveQuantity);
 
         
+    }
+
+    void Respawn()
+    {
+        controller.enabled = false;
+
+        transform.position = RespawnPoint.position;
+
+        controller.enabled = true;
     }
 
 
