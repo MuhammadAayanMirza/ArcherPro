@@ -1,9 +1,11 @@
 using UnityEngine;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class ArrowController : MonoBehaviour
 {
     public Rigidbody rb;
+    public TrailRenderer airTrail;
 
     public bool hasHit = false;
 
@@ -14,10 +16,17 @@ public class ArrowController : MonoBehaviour
         IgnoreOtherArrows();
     }
 
-    public void Launch(float speed)
+   public void Launch(float speed)
+{
+    rb.linearVelocity = transform.forward * speed;
+
+    if (airTrail != null)
     {
-        rb.linearVelocity = transform.forward * speed;
+        airTrail.Clear();
+        airTrail.emitting = true;
+        
     }
+}
 
     void OnCollisionEnter(Collision collision)
     {
@@ -27,6 +36,11 @@ public class ArrowController : MonoBehaviour
         if (collision.gameObject.CompareTag("Target"))
         {
             hasHit = true;
+
+            if (airTrail != null)
+            {
+                airTrail.emitting = false;
+            }                       
 
             Debug.Log("TARGET HIT!");
 
@@ -62,6 +76,11 @@ public class ArrowController : MonoBehaviour
         else 
         {
             hasHit = true;
+
+            if (airTrail != null)
+            {
+                airTrail.emitting = false;
+            }
 
             Debug.Log("Missed");
 
@@ -129,8 +148,6 @@ void FixedUpdate()
             transform.rotation = Quaternion.LookRotation(rb.linearVelocity);
         }
     }
-
-
 
 
 
