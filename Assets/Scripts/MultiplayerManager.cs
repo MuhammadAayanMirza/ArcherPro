@@ -14,6 +14,10 @@ public class MultiplayerManager : MonoBehaviour
 
     public TMP_Text TurnText;
     public GameObject TargetHitText;
+    public GameObject RoundOverCanvas;
+    public TMP_Text RoundWinnerText;
+    public TMP_Text Player1FinalAttempts;
+    public TMP_Text Player2FinalAttempts;
 
     
 
@@ -65,6 +69,7 @@ public class MultiplayerManager : MonoBehaviour
         {
             roundFinished = true;
             UpdateTurnText();
+            ShowRoundWinner();
             Debug.Log("Game Over!!");
         }
     }
@@ -81,4 +86,24 @@ public class MultiplayerManager : MonoBehaviour
         }
     }
 
+    void ShowRoundWinner()
+    {
+        RoundOverCanvas.SetActive(true);
+
+        if (Player1Attempts < Player2Attempts)
+        {
+            RoundWinnerText.text = "Player 1 Won!";
+        }
+        else if (Player2Attempts < Player1Attempts)
+        {
+            RoundWinnerText.text = "Player 2 Won!";
+        }
+        else
+        {
+            RoundWinnerText.text = "It's A Draw!";
+        }
+
+        Player1FinalAttempts.text = Player1Attempts.ToString();
+        Player2FinalAttempts.text = Player2Attempts.ToString();
+    }
 }
