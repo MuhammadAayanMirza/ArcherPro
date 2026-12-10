@@ -33,7 +33,28 @@ public class ArrowController : MonoBehaviour
         if (hasHit)
             return;
 
-        if (collision.gameObject.CompareTag("Target"))
+        if (collision.gameObject.CompareTag("BridgeTarget"))
+        {
+            hasHit = true;
+
+            if (airTrail != null)
+            {
+                airTrail.emitting = false;
+            } 
+
+            StickArrow(collision);
+
+            BridgeUnlockTarget bridgeTarget = collision.gameObject.GetComponent<BridgeUnlockTarget>();
+
+            if (bridgeTarget != null)
+            {
+                bridgeTarget.Hit();
+            }
+
+            return;
+        }
+
+        else if (collision.gameObject.CompareTag("Target"))
         {
             hasHit = true;
 
@@ -70,7 +91,7 @@ public class ArrowController : MonoBehaviour
             {
                 MultiplayerManager.Instance.SwitchTurn();
             }
-            
+            return;
         }
 
         else 
