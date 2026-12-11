@@ -4,6 +4,7 @@ public class PlayButton : MonoBehaviour
 {
     public void PlayGame()
     {
+        MultiplayerManager.ResetMatch();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 

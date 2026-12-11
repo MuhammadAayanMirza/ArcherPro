@@ -1,10 +1,14 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class MultiplayerManager : MonoBehaviour
 {
     public static MultiplayerManager Instance;
+    private static int savedPlayer1Attempts = 0;
+    private static int savedPlayer2Attempts = 0;
+    private static int savedCurrentPlayer = 1;
     public int currentPlayer = 1;
 
     public int Player1Attempts = 0;
@@ -24,6 +28,11 @@ public class MultiplayerManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+
+        currentPlayer = savedCurrentPlayer;
+        Player1Attempts = savedPlayer1Attempts;
+        Player2Attempts = savedPlayer2Attempts;
+
         UpdateTurnText();
     }
 
@@ -44,10 +53,12 @@ public class MultiplayerManager : MonoBehaviour
         if (currentPlayer == 1)
         {
             Player1Attempts++;
+            savedPlayer1Attempts = Player1Attempts;
         }
         else
         {
             Player2Attempts++;
+            savedPlayer2Attempts = Player2Attempts;
         }
     }
 
@@ -55,21 +66,21 @@ public class MultiplayerManager : MonoBehaviour
     {
         if (currentPlayer == 1)
         {
-            currentPlayer = 2;
+            savedPlayer1Attempts = Player1Attempts;
+            savedCurrentPlayer = 2;
             
-            GameManager.Instance.targetHit = false;
-            GameManager.Instance.RemoveAllArrows();
-            GameManager.Instance.ResetDisplayedAttempts();
-
-            UpdateTurnText();
-
-            Debug.Log("Player 2's Turn");
+            SceneManager.LoadScene(
+                SceneManager.GetActiveScene().buildIndex
+            );
         }
         else
         {
+            savedPlayer2Attempts = Player2Attempts;
+
             roundFinished = true;
             UpdateTurnText();
             ShowRoundWinner();
+
             Debug.Log("Game Over!!");
         }
     }
@@ -105,5 +116,12 @@ public class MultiplayerManager : MonoBehaviour
 
         Player1FinalAttempts.text = Player1Attempts.ToString();
         Player2FinalAttempts.text = Player2Attempts.ToString();
+    }
+
+    public static void ResetMatch()
+    {
+        savedPlayer1Attempts = 0;
+        savedPlayer2Attempts = 0;
+        savedCurrentPlayer = 1;
     }
 }
