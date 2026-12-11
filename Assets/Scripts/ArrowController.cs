@@ -33,6 +33,14 @@ public class ArrowController : MonoBehaviour
         if (hasHit)
             return;
 
+        LogUnlock logUnlock = 
+            collision.gameObject.GetComponent<LogUnlock>();
+
+        if (logUnlock != null)
+        {
+            logUnlock.Hit();
+        }
+        
         if (collision.gameObject.CompareTag("BridgeTarget"))
         {
             hasHit = true;
