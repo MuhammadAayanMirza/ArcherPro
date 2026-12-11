@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 public class ArrowController : MonoBehaviour
 {
@@ -38,9 +39,18 @@ public class ArrowController : MonoBehaviour
 
         if (logUnlock != null)
         {
+            hasHit = true;
+
+            if (airTrail != null)
+                airTrail.emitting = false;
+
+            StickArrow(collision);
+            
             logUnlock.Hit();
+
+            return;
         }
-        
+
         if (collision.gameObject.CompareTag("BridgeTarget"))
         {
             hasHit = true;
@@ -178,6 +188,16 @@ void FixedUpdate()
         }
     }
 
+public void ReleaseFromDestroyedObject()
+    {
+        transform.SetParent(null, true);
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
 
 
 

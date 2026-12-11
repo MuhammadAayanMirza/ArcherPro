@@ -13,6 +13,8 @@ public class LogUnlock : MonoBehaviour
 
         hasBeenHit = true;
 
+
+        if (logCollider != null)
         logCollider.enabled = true;
     } 
 }

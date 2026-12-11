@@ -4,19 +4,26 @@ using UnityEngine;
 public class BridgeUnlockTarget : MonoBehaviour
 {
     public BridgeAnimator bridgeAnimator;
+    public GameObject targetParent;
 
     private bool hasBeenHit = false;
 
     public void Hit()
     {
-        
-
         if (hasBeenHit)
             return;
 
         hasBeenHit = true;
 
-        transform.root.gameObject.SetActive(false);
+        ArrowController[] arrows =
+            targetParent.GetComponentsInChildren<ArrowController>(true);
+
+        foreach (ArrowController arrow in arrows)
+        {
+            arrow.ReleaseFromDestroyedObject();
+        }
+
+        targetParent.SetActive(false);
 
         
             bridgeAnimator.ActivateBridge();
