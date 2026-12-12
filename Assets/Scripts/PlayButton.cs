@@ -12,4 +12,9 @@ public class PlayButton : MonoBehaviour
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene("Practise");
     }
+
+    public void TitleScreen()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
+    }
 }

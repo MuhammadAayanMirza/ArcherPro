@@ -2315,6 +2315,14 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
+    - target: {fileID: 2093453997297947665, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30ef7ff2aba7f4b86b9b6058901d236d, type: 2}
+    - target: {fileID: 5168122475622229194, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30ef7ff2aba7f4b86b9b6058901d236d, type: 2}
     - target: {fileID: 9175552907236278165, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
       value: Target

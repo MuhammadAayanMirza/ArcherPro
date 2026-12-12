@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Attempts Reset!");
     }
 
-    void ReturnToHome()
+    public void ReturnToHome()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;

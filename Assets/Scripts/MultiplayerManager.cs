@@ -100,6 +100,8 @@ public class MultiplayerManager : MonoBehaviour
     void ShowRoundWinner()
     {
         RoundOverCanvas.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
         if (Player1Attempts < Player2Attempts)
         {
