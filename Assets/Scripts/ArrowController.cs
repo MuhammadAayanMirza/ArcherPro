@@ -121,6 +121,8 @@ public class ArrowController : MonoBehaviour
                 airTrail.emitting = false;
             }
 
+            StickArrow(collision);
+
             Debug.Log("Missed");
 
             rb.linearVelocity = Vector3.zero;
