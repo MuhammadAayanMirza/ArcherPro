@@ -29,6 +29,12 @@ public class BowController : MonoBehaviour
 
     public ShootBar shootBar;
 
+    [Header("BowSounds")]
+    
+    public AudioSource bowAudioSource;
+    public AudioClip bowDrawSound;
+    public AudioClip bowReleaseSound;
+
     void Start()
     {
         aimingArrow.SetActive(false);
@@ -55,6 +61,8 @@ public class BowController : MonoBehaviour
             drawTime = 0f;
 
             aimingArrow.SetActive(true);
+
+            bowAudioSource.PlayOneShot(bowDrawSound);
         }
 
         if ( isDrawing && Input.GetMouseButton(0))
@@ -73,6 +81,9 @@ public class BowController : MonoBehaviour
         if (isDrawing && Input.GetMouseButtonUp(0))
         {
             isDrawing = false;
+
+            bowAudioSource.Stop();
+            bowAudioSource.PlayOneShot(bowReleaseSound);
 
             ShootArrow();
 
