@@ -47,7 +47,7 @@ There are various small features in this level that you will be able to explore 
 - A maps screen you can choose from.
 
 ## Difficulties & Challenges faced
-A lot of the thing made in this game were new to me. Like I had never previously used a Trail Renderer befoe so figuring that out was difficult. Hadn't made an NPC before but wasn't as hard as expected.
+A lot of the things made in this game were new to me. Like I had never previously used a Trail Renderer before so figuring that out was difficult. Hadn't made an NPC before but wasn't as hard as expected.
 
 The Arrow and Bow Controller were very hard to make and the first time it shot was so so satisfying for me. 
 
