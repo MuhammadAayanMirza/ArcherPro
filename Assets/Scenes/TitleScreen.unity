@@ -19980,6 +19980,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604728441}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1608445523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1608445525}
+  - component: {fileID: 1608445524}
+  m_Layer: 0
+  m_Name: SSLTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1608445524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1608445523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 540b17d37dc5546809d35ba9e0824f09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SSLTest
+--- !u!4 &1608445525
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1608445523}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.4286, y: -19.38575, z: 0.67439}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1608697202
 GameObject:
   m_ObjectHideFlags: 0
@@ -20155,6 +20199,9 @@ MonoBehaviour:
   arrowRestPosition: {fileID: 1801618116}
   cameraKick: {fileID: 998349132}
   shootBar: {fileID: 0}
+  bowAudioSource: {fileID: 0}
+  bowDrawSound: {fileID: 0}
+  bowReleaseSound: {fileID: 0}
 --- !u!1001 &1615236779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20646,6 +20693,9 @@ MonoBehaviour:
   arrowRestPosition: {fileID: 429172438}
   cameraKick: {fileID: 1881972846}
   shootBar: {fileID: 0}
+  bowAudioSource: {fileID: 0}
+  bowDrawSound: {fileID: 0}
+  bowReleaseSound: {fileID: 0}
 --- !u!114 &1636427797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28836,3 +28886,4 @@ SceneRoots:
   - {fileID: 964144946}
   - {fileID: 1695060277}
   - {fileID: 1167889072}
+  - {fileID: 1608445525}
