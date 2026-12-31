@@ -12,8 +12,6 @@ public class ReplayCameraController : MonoBehaviour
     public Transform angle1;
     public Transform angle2;
 
-    private bool turnOverShown = false;
-
 
 
     public float zoomFOV = 35f;
@@ -29,9 +27,6 @@ public class ReplayCameraController : MonoBehaviour
     public GameObject drawBar;
     public GameObject drawBarBG;
 
-    [Header("Show this UI afterwards")]
-
-    public GameObject TurnOverCanvas;
 
 
     void Awake()
@@ -100,13 +95,7 @@ public class ReplayCameraController : MonoBehaviour
         drawBar.SetActive(true);
         drawBarBG.SetActive(true);
 
-        if (!turnOverShown)
-        {
-        TurnOverCanvas.SetActive(true);
-        StartCoroutine(TurnOverCanvasDisplayTime());
-
-            turnOverShown = true;
-        }
+        
 
         onComplete?.Invoke();
         
@@ -144,7 +133,6 @@ public class ReplayCameraController : MonoBehaviour
     IEnumerator TurnOverCanvasDisplayTime()
     {
         yield return new WaitForSeconds(1.2f);
-        TurnOverCanvas.SetActive(false);
     }
 
 
