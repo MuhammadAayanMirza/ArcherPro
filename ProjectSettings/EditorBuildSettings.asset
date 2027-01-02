@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScreen.unity
     guid: 15a2cf7076ae640dd80e06c61206f408
   - enabled: 1
+    path: Assets/Scenes/Bow Selection.unity
+    guid: 98f239ea34440446b85336a1cf8db9bf
+  - enabled: 1
     path: Assets/Scenes/Map 1.unity
     guid: 417b76a50df9e40d88c54707910a6b39
   - enabled: 1
