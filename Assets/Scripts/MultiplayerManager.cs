@@ -62,6 +62,18 @@ public class MultiplayerManager : MonoBehaviour
         {
             availableBows[i].SetActive(i == selectedBow);
         }
+
+        Color selectedColour = currentPlayer == 1
+            ? BowSelectionData.player1BowColour
+            : BowSelectionData.player2BowColour;
+
+            BowColourApplier colourApplier = 
+                availableBows[selectedBow].GetComponent<BowColourApplier>();
+
+        if (colourApplier != null)
+        {
+            colourApplier.ApplyColour(selectedColour);
+        }
     }
 
     public static void SaveBowSelection(int player, int bowIndex)

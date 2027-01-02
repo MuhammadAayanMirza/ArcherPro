@@ -9358,6 +9358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 504662856}
+  - component: {fileID: 504662857}
   m_Layer: 0
   m_Name: Cool Bow
   m_TagString: Untagged
@@ -9384,6 +9385,20 @@ Transform:
   - {fileID: 1949175624}
   m_Father: {fileID: 236078206}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &504662857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504662855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b25f5688f72432daf09f4214fa09cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BowColourApplier
+  colourableParts:
+  - {fileID: 440724353}
 --- !u!4 &507407548 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
@@ -12764,7 +12779,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a02f14d6447be46b5bb26a4946b4e3e7, type: 2}
+  - {fileID: 2100000, guid: 30ef7ff2aba7f4b86b9b6058901d236d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18557,6 +18572,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1140768279}
+  - component: {fileID: 1140768280}
   m_Layer: 0
   m_Name: 1st Bow
   m_TagString: Untagged
@@ -18584,6 +18600,20 @@ Transform:
   - {fileID: 1622009106}
   m_Father: {fileID: 236078206}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1140768280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140768278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b25f5688f72432daf09f4214fa09cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BowColourApplier
+  colourableParts:
+  - {fileID: 1622009107}
 --- !u!1 &1143920481
 GameObject:
   m_ObjectHideFlags: 0

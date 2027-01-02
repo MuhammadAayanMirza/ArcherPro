@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5889473}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1424167451}
+        m_TargetAssemblyTypeName: BowSelectionManager, Assembly-CSharp
+        m_MethodName: SelectColour
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &5889473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,7 +409,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 106360048}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1424167451}
+        m_TargetAssemblyTypeName: BowSelectionManager, Assembly-CSharp
+        m_MethodName: SelectColour
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &106360048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1170,7 +1194,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 588570526}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1424167451}
+        m_TargetAssemblyTypeName: BowSelectionManager, Assembly-CSharp
+        m_MethodName: SelectColour
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &588570526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1308,6 +1344,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 875879187}
+  - component: {fileID: 875879188}
   m_Layer: 0
   m_Name: 1st Bow
   m_TagString: Untagged
@@ -1335,6 +1372,20 @@ Transform:
   - {fileID: 227230222}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -104.4, z: 0}
+--- !u!114 &875879188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875879186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b25f5688f72432daf09f4214fa09cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BowColourApplier
+  colourableParts:
+  - {fileID: 227230223}
 --- !u!1 &895694948
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,6 +2538,11 @@ MonoBehaviour:
   playerText: {fileID: 1568688439}
   bottomButtonText: {fileID: 979562871}
   gameplaySceneName: Map 1
+  availableColours:
+  - {r: 0.34117648, g: 0.81960785, b: 0.8392157, a: 0}
+  - {r: 1, g: 1, b: 1, a: 0}
+  - {r: 0, g: 0, b: 0, a: 0}
+  - {r: 0.6627451, g: 0, b: 0.003921569, a: 0}
 --- !u!4 &1424167452
 Transform:
   m_ObjectHideFlags: 0
@@ -2911,7 +2967,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a02f14d6447be46b5bb26a4946b4e3e7, type: 2}
+  - {fileID: 2100000, guid: 30ef7ff2aba7f4b86b9b6058901d236d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3221,6 +3277,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1753999285}
+  - component: {fileID: 1753999286}
   m_Layer: 0
   m_Name: Cool Bow
   m_TagString: Untagged
@@ -3247,6 +3304,20 @@ Transform:
   - {fileID: 1308784443}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -114.3, z: 0}
+--- !u!114 &1753999286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753999284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b25f5688f72432daf09f4214fa09cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BowColourApplier
+  colourableParts:
+  - {fileID: 1767037607}
 --- !u!1 &1758847970
 GameObject:
   m_ObjectHideFlags: 0
@@ -3919,7 +3990,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2026341697}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1424167451}
+        m_TargetAssemblyTypeName: BowSelectionManager, Assembly-CSharp
+        m_MethodName: SelectColour
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2026341697
 MonoBehaviour:
   m_ObjectHideFlags: 0
