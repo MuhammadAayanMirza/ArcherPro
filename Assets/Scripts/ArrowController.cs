@@ -133,7 +133,8 @@ public class ArrowController : MonoBehaviour
 
     void StickArrow(Collision collision)
     {
-        if (collision.gameObject.CompareTag("BridgeTarget"))
+        if (collision.gameObject.CompareTag("BridgeTarget") ||
+            collision.gameObject.CompareTag("BridgeStand"))
         {
             hasHit = true;
 

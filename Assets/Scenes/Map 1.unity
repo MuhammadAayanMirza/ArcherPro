@@ -1049,7 +1049,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7594736381303323828, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -6935687079284805244, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
@@ -1073,7 +1073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2955562502506580004, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -1817752537321972114, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
@@ -13018,7 +13018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7594736381303323828, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -6935687079284805244, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
@@ -13042,7 +13042,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2955562502506580004, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -1817752537321972114, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
@@ -21357,7 +21357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7594736381303323828, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -6935687079284805244, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
@@ -21381,7 +21381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2955562502506580004, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: BridgeStand
       objectReference: {fileID: 0}
     - target: {fileID: -1817752537321972114, guid: c7d1c773c767946a3b009af3a83b4631, type: 3}
       propertyPath: m_TagString
