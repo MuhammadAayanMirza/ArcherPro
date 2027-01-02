@@ -9,6 +9,10 @@ public class MultiplayerManager : MonoBehaviour
     private static int savedPlayer1Attempts = 0;
     private static int savedPlayer2Attempts = 0;
     private static int savedCurrentPlayer = 1;
+
+    private static int savedPlayer1Bow = 0;
+    private static int savedPlayer2Bow = 0;
+
     public int currentPlayer = 1;
 
     public int Player1Attempts = 0;
@@ -23,6 +27,8 @@ public class MultiplayerManager : MonoBehaviour
     public TMP_Text Player1FinalAttempts;
     public TMP_Text Player2FinalAttempts;
 
+    public GameObject[] availableBows;
+
     
 
     void Awake()
@@ -34,6 +40,8 @@ public class MultiplayerManager : MonoBehaviour
         Player2Attempts = savedPlayer2Attempts;
 
         UpdateTurnText();
+
+        ActivatePlayerBow();
     }
 
     void Update()
@@ -42,6 +50,26 @@ public class MultiplayerManager : MonoBehaviour
         {
             ReturnToHome();
         }
+    }
+
+    public void ActivatePlayerBow()
+    {
+        int selectedBow = currentPlayer == 1
+            ? BowSelectionData.player1Bow
+            : BowSelectionData.player2Bow;
+        
+        for (int i = 0; i < availableBows.Length; i++)
+        {
+            availableBows[i].SetActive(i == selectedBow);
+        }
+    }
+
+    public static void SaveBowSelection(int player, int bowIndex)
+    {
+        if (player == 1)
+            savedPlayer1Bow = bowIndex;
+        else
+            savedPlayer2Bow = bowIndex;
     }
 
     public void ShowTargetHit()
@@ -143,4 +171,6 @@ public class MultiplayerManager : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
 
     }
+
+    
 }
