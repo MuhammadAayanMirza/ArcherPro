@@ -137,7 +137,7 @@ public class ArrowController : MonoBehaviour
             collision.gameObject.CompareTag("BridgeStand"))
         {
             hasHit = true;
-
+            
             transform.SetParent(collision.transform, true);
 
             rb.isKinematic = false;

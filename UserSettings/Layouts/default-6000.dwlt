@@ -660,22 +660,22 @@ MonoBehaviour:
       x: 0
       y: 21
       width: 853.5
-      height: 516.5
-    m_Scale: {x: 0.22226563, y: 0.22226563}
-    m_Translation: {x: 426.75, y: 258.25}
+      height: 462
+    m_Scale: {x: 0.21388888, y: 0.21388888}
+    m_Translation: {x: 426.75, y: 231}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -1920
-      y: -1161.8981
-      width: 3840
-      height: 2323.7961
+      x: -1995.1948
+      y: -1080
+      width: 3990.3896
+      height: 2160
     m_MinimalGUI: 1
-  m_defaultScale: 0.22226563
-  m_LastWindowPixelSize: {x: 853.5, y: 537.5}
+  m_defaultScale: 0.21388888
+  m_LastWindowPixelSize: {x: 853.5, y: 483}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000000000000000000y
@@ -1360,7 +1360,7 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -4.4285994, y: -19.385748, z: 0.6743857}
+    m_Target: {x: 12.707787, y: 2.184, z: 0.45353913}
     speed: 2
     m_Value: {x: -4.4285994, y: -19.385748, z: 0.6743857}
   m_RenderMode: 0
@@ -1409,15 +1409,15 @@ MonoBehaviour:
     m_gridOpacity: 0.5
     m_NearestPlaneToHandleMode: 0
   m_Rotation:
-    m_Target: {x: 0.21081106, y: -0.6632525, z: 0.20298983, w: 0.6888071}
+    m_Target: {x: 0, y: 0, z: 0, w: 1}
     speed: 2
     m_Value: {x: -0.21081106, y: 0.6632525, z: -0.20298985, w: -0.6888071}
   m_Size:
-    m_Target: 30.874226
+    m_Target: 0.43872285
     speed: 2
     m_Value: 30.874226
   m_Ortho:
-    m_Target: 0
+    m_Target: 1
     speed: 2
     m_Value: 0
   m_CameraSettings:
@@ -1532,7 +1532,7 @@ MonoBehaviour:
       m_rawData: 1099511655942
     m_ExpandedIDs:
     - m_rawData: 0
-    - m_rawData: 1099511655629
+    - m_rawData: 1099511654412
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1566,7 +1566,7 @@ MonoBehaviour:
       m_rawData: 0
     m_ExpandedIDs:
     - m_rawData: 0
-    - m_rawData: 1099511655629
+    - m_rawData: 1099511654412
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
