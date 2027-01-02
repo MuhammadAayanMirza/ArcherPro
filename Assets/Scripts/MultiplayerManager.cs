@@ -36,6 +36,14 @@ public class MultiplayerManager : MonoBehaviour
         UpdateTurnText();
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ReturnToHome();
+        }
+    }
+
     public void ShowTargetHit()
     {
         TargetHitText.SetActive(true);
@@ -125,5 +133,14 @@ public class MultiplayerManager : MonoBehaviour
         savedPlayer1Attempts = 0;
         savedPlayer2Attempts = 0;
         savedCurrentPlayer = 1;
+    }
+
+    public void ReturnToHome()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
+
     }
 }

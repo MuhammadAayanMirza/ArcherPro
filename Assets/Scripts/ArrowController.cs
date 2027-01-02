@@ -133,19 +133,35 @@ public class ArrowController : MonoBehaviour
 
     void StickArrow(Collision collision)
     {
+        if (collision.gameObject.CompareTag("BridgeTarget"))
+        {
+            hasHit = true;
+
+            transform.SetParent(collision.transform, true);
+
+            rb.isKinematic = false;
+            rb.useGravity = true;
+
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+
+            rb.WakeUp();
+
+            return;
+        }
         Vector3 impactPosition = transform.position;
         Quaternion impactRotation = transform.rotation;
+        Vector3 originalScale = transform.lossyScale;
 
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.isKinematic = true;
 
-        transform.SetParent(collision.transform, true);
+        transform.SetParent(null, true);
 
-        transform.SetPositionAndRotation(
-            impactPosition,
-            impactRotation
-        );
+        transform.position = impactPosition;
+        transform.rotation = impactRotation;
+        transform.localScale = originalScale;
     }
 
     public void IgnoreCollisionWith(Collider otherCollider)
